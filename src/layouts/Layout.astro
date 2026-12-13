@@ -1,5 +1,5 @@
 ﻿---
-import { ViewTransitions } from 'astro:transitions';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -10,7 +10,6 @@ export interface Props {
   image?: string;
 }
 
-// Ruta /images/og-image.png
 const { 
   title, 
   description = "Desarrollo web orientado a producto y basado en datos", 
@@ -26,8 +25,17 @@ const socialImageURL = new URL(image, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />    
-    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains" />
     
+    <!-- Google Tag Manager -->
+    <script is:inline>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-N3SV8P75');
+    </script>
+    <!-- End Google Tag Manager -->
+
     <link rel="canonical" href={canonicalURL} />
     
     <!-- Favicon -->
@@ -54,9 +62,14 @@ const socialImageURL = new URL(image, Astro.site);
     
     <title>{title}</title>
     
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body class="overflow-x-hidden">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N3SV8P75"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
     <!-- MEJORA ACCESIBILIDAD: Enlace para saltar navegación -->
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-accent text-black px-4 py-2 z-[100] rounded">
       Saltar al contenido principal
@@ -70,5 +83,18 @@ const socialImageURL = new URL(image, Astro.site);
     </main>
     
     <Footer />
+
+    <!-- SCRIPT PARA TRANSICIONES DE VISTA: Avisa a GTM en la carga inicial y en cada cambio de ruta -->
+    <script is:inline>
+      document.addEventListener('astro:page-load', () => {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'virtual_page_view',
+          page_location: window.location.href,
+          page_path: window.location.pathname,
+          page_title: document.title
+        });
+      });
+    </script>
   </body>
 </html>
